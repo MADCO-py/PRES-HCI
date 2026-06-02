@@ -1,0 +1,433 @@
+/* ============================================================
+   STYLE.CSS — HCI Uber Eats Presentation
+   ============================================================ */
+
+/* ---------- RESET & BASE ---------- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --black:  #000000;
+  --white:  #ffffff;
+  --green:  #06C167;
+  --gray:   #f5f5f5;
+  --gray-mid: #e0e0e0;
+}
+
+html, body {
+  width: 100%; height: 100%;
+  overflow: hidden;
+  background: var(--black);
+  color: var(--white);
+  font-family: 'DM Sans', sans-serif;
+}
+
+/* ---------- DECK ---------- */
+#deck {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* ---------- SLIDES ---------- */
+.slide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(32px, 5vw, 68px) clamp(36px, 7vw, 108px);
+  /* hidden by default */
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.slide.active {
+  opacity: 1;
+  pointer-events: all;
+  visibility: visible;
+}
+
+/* slide themes */
+.slide-cover { background: #000; }
+.slide-light { background: #fff; color: #000; }
+.slide-green { background: var(--green); color: #000; }
+.slide-dark  { background: #080808; }
+
+/* grain overlay */
+.slide::after {
+  content: '';
+  position: absolute; inset: 0;
+  pointer-events: none; z-index: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  background-size: 256px;
+  opacity: .5;
+}
+
+.slide > * { position: relative; z-index: 1; }
+
+/* ---------- TYPOGRAPHY ---------- */
+.display {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(60px, 10vw, 132px);
+  line-height: .92;
+  letter-spacing: .01em;
+}
+.display-md {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(34px, 5.2vw, 72px);
+  line-height: .95;
+  letter-spacing: .01em;
+}
+.display-sm {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(20px, 2.6vw, 36px);
+  letter-spacing: .02em;
+}
+.big-stat {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(52px, 8.5vw, 112px);
+  line-height: 1;
+  letter-spacing: .01em;
+}
+
+.label {
+  font-size: clamp(9px, .9vw, 11px);
+  font-weight: 500;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  opacity: .4;
+  margin-bottom: 8px;
+}
+
+p, li {
+  font-size: clamp(12px, 1.2vw, 16px);
+  line-height: 1.7;
+  font-weight: 300;
+}
+strong { font-weight: 500; }
+
+/* ---------- ACCENT BAR ---------- */
+.accent-bar {
+  width: 42px; height: 4px;
+  background: var(--green);
+  border-radius: 2px;
+  margin-bottom: 20px;
+}
+.slide-green .accent-bar,
+.slide-light .accent-bar { background: #000; }
+
+/* ---------- SLIDE HEADER ---------- */
+.slide-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: clamp(12px, 2vh, 28px);
+}
+.slide-num {
+  font-size: 11px;
+  opacity: .18;
+  font-weight: 500;
+  letter-spacing: .15em;
+}
+
+/* ---------- DOT GRID DECO ---------- */
+.dot-grid {
+  position: absolute;
+  width: 150px; height: 150px;
+  pointer-events: none;
+  background-image: radial-gradient(circle, rgba(6,193,103,.28) 1.5px, transparent 1.5px);
+  background-size: 15px 15px;
+}
+
+/* ---------- COVER ---------- */
+.cover-content {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.cover-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding-bottom: clamp(16px, 2vh, 28px);
+}
+.cover-logo-mark {
+  width: clamp(64px, 9vw, 120px);
+  height: clamp(64px, 9vw, 120px);
+  background: var(--green);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.cover-team {
+  text-align: right;
+  font-size: clamp(11px, .95vw, 13px);
+  line-height: 1.9;
+  opacity: .32;
+  font-weight: 300;
+}
+.cover-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding-bottom: clamp(14px, 2.5vh, 36px);
+}
+.cover-line {
+  width: 100%; height: 1px;
+  background: rgba(255,255,255,.07);
+  margin: 16px 0;
+}
+.cover-meta {
+  display: flex;
+  gap: 32px;
+  font-size: clamp(9px, .85vw, 11px);
+  opacity: .22;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+/* ---------- LAYOUTS ---------- */
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(24px, 4vw, 64px);
+  align-items: start;
+  flex: 1;
+  margin-top: clamp(16px, 2.2vh, 36px);
+}
+.three-col {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(12px, 1.8vw, 24px);
+  flex: 1;
+  margin-top: clamp(16px, 2vh, 32px);
+}
+
+/* ---------- CARDS ---------- */
+.card {
+  background: rgba(255,255,255,.04);
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 13px;
+  padding: clamp(16px, 2vw, 28px);
+}
+.slide-light .card {
+  background: var(--gray);
+  border: 1px solid var(--gray-mid);
+  color: #000;
+}
+
+/* ---------- ICON BADGE ---------- */
+.icon-badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 38px; height: 38px;
+  border-radius: 9px;
+  flex-shrink: 0;
+}
+.ib-green { background: rgba(6,193,103,.12); color: var(--green); }
+.ib-red   { background: rgba(255,80,80,.1);  color: #ff6b6b; }
+.ib-blue  { background: rgba(80,160,255,.1); color: #6aadff; }
+.ib-amber { background: rgba(255,190,0,.1);  color: #ffca28; }
+.ib-black { background: rgba(255,255,255,.08); color: #fff; }
+.slide-light .ib-black { background: rgba(0,0,0,.07); color: #000; }
+
+/* ---------- FANCY LIST ---------- */
+.fancy-list { list-style: none; display: flex; flex-direction: column; gap: 11px; }
+.fancy-list li { display: flex; gap: 11px; align-items: flex-start; font-size: clamp(12px,1.1vw,15px); }
+.fancy-list li .li-icon { flex-shrink: 0; color: var(--green); margin-top: 2px; }
+.slide-green .fancy-list li .li-icon,
+.slide-light .fancy-list li .li-icon { color: #000; }
+
+/* ---------- BADGE ---------- */
+.badge {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 100px;
+  font-size: 11px; font-weight: 500;
+}
+.badge-green  { background: rgba(6,193,103,.14);  color: var(--green); }
+.badge-red    { background: rgba(255,80,80,.12);  color: #ff6b6b; }
+.badge-yellow { background: rgba(255,200,0,.12);  color: #ffd000; }
+
+/* ---------- TABLE ---------- */
+table {
+  width: 100%; border-collapse: collapse;
+  font-size: clamp(11px,1.05vw,14px);
+  margin-top: 8px;
+}
+th {
+  font-size: clamp(9px,.85vw,11px);
+  text-transform: uppercase; letter-spacing: .1em;
+  padding: 7px 12px; text-align: left;
+  border-bottom: 2px solid var(--green);
+  font-weight: 600;
+}
+td { padding: 8px 12px; border-bottom: 1px solid rgba(255,255,255,.06); font-weight: 300; }
+.slide-light th { border-bottom-color: #000; }
+.slide-light td { border-bottom-color: rgba(0,0,0,.08); }
+tr:hover td { background: rgba(6,193,103,.05); }
+
+/* ---------- GSR BARS ---------- */
+.bar-row  { display: flex; flex-direction: column; gap: 13px; margin-top: 6px; }
+.bar-item { display: flex; flex-direction: column; gap: 5px; }
+.bar-label {
+  display: flex; justify-content: space-between;
+  font-size: clamp(11px,1vw,13px); opacity: .65;
+}
+.bar-track {
+  height: 7px;
+  background: rgba(255,255,255,.08);
+  border-radius: 4px; overflow: hidden;
+}
+.slide-light .bar-track { background: rgba(0,0,0,.08); }
+.bar-fill {
+  height: 100%;
+  background: var(--green);
+  border-radius: 4px;
+  width: 0;
+}
+
+/* ---------- GAUGE ---------- */
+.gauge-wrap { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.gauge-svg  { width: clamp(140px,19vw,250px); }
+
+/* ---------- FINDING CARDS ---------- */
+.finding-card {
+  border-radius: 11px;
+  padding: clamp(16px,1.7vw,26px);
+  display: flex; flex-direction: column; gap: 9px;
+}
+.finding-card h4 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(17px,1.7vw,22px);
+  letter-spacing: .02em;
+}
+.finding-card p { font-size: clamp(11px,1vw,13px); opacity: .6; line-height: 1.6; }
+.fc-yellow { background: rgba(255,200,0,.08);  border: 1px solid rgba(255,200,0,.18); }
+.fc-red    { background: rgba(255,80,80,.08);  border: 1px solid rgba(255,80,80,.16); }
+.fc-blue   { background: rgba(80,160,255,.08); border: 1px solid rgba(80,160,255,.16); }
+
+/* ---------- TASK IMAGE CARDS ---------- */
+.tasks-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: clamp(12px,1.8vw,24px);
+  flex: 1;
+  margin-top: clamp(14px,1.8vh,28px);
+  align-items: start;
+}
+.task-card {
+  border-radius: 13px; overflow: hidden;
+  border: 1px solid rgba(255,255,255,.09);
+  display: flex; flex-direction: column;
+}
+.task-card-img {
+  width: 100%; aspect-ratio: 4/3;
+  object-fit: cover; object-position: top;
+  background: #111; display: block;
+}
+.task-card-body  { padding: clamp(12px,1.3vw,20px); background: rgba(255,255,255,.03); }
+.task-card-num   { font-family: 'Bebas Neue',sans-serif; font-size: clamp(28px,3.5vw,48px); color: var(--green); line-height: 1; }
+.task-card-title { font-family: 'Bebas Neue',sans-serif; font-size: clamp(15px,1.6vw,20px); letter-spacing: .02em; margin-top: 2px; }
+.task-card-desc  { font-size: clamp(10px,.95vw,12px); opacity: .42; margin-top: 5px; line-height: 1.5; }
+
+/* ---------- CONCLUSION ---------- */
+.conclusion-grid  { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(18px,2.8vw,44px); flex: 1; margin-top: clamp(12px,1.8vh,28px); }
+.conclusion-left  { display: flex; flex-direction: column; gap: 16px; justify-content: center; }
+.conclusion-right { display: flex; flex-direction: column; gap: 11px; justify-content: center; }
+
+/* ---------- THANK YOU ---------- */
+.thankyou-content {
+  display: flex; flex-direction: column;
+  justify-content: center; align-items: flex-start;
+  height: 100%; gap: 16px;
+}
+.figma-link {
+  display: inline-flex; align-items: center; gap: 9px;
+  padding: 13px 26px; border-radius: 100px;
+  background: #fff; color: #000;
+  font-size: clamp(12px,1.1vw,14px); font-weight: 500;
+  text-decoration: none;
+  margin-top: 6px;
+}
+.figma-link:hover { background: var(--green); }
+
+/* ---------- NAV BAR ---------- */
+#nav {
+  position: fixed;
+  bottom: clamp(18px,3vh,32px);
+  left: 50%; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 12px;
+  z-index: 100;
+  background: rgba(8,8,8,.92);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 100px;
+  padding: 8px 16px;
+}
+.nav-btn {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  background: transparent;
+  border: 1px solid rgba(255,255,255,.15);
+  color: #fff;
+  cursor: pointer;
+  font-size: 14px;
+  display: flex; align-items: center; justify-content: center;
+  user-select: none;
+}
+.nav-btn:hover { background: var(--green); border-color: var(--green); color: #000; }
+
+#dots { display: flex; gap: 5px; align-items: center; }
+.dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.2);
+  cursor: pointer;
+}
+.dot.on { background: var(--green); width: 18px; border-radius: 3px; }
+
+#slide-counter {
+  font-size: 11px; opacity: .28;
+  letter-spacing: .08em;
+  min-width: 30px; text-align: center;
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 768px) {
+  .two-col, .three-col, .conclusion-grid, .tasks-grid {
+    grid-template-columns: 1fr;
+    overflow-y: auto;
+  }
+  .slide { overflow-y: auto; }
+}
+
+/* ── TASKS SLIDE FIX ─────────────────────────────── */
+/* shorter image so cards + stat row fit without nav overlap */
+.task-card-img { aspect-ratio: 16/9; }
+
+/* stat row below task cards */
+.stats-row {
+  display: flex;
+  gap: 12px;
+  margin-top: 10px;
+  padding-bottom: 70px; /* clearance above nav bar */
+}
+.stat-mini {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+}
+.stat-label { font-size: 10px; opacity: .4; margin-top: 1px; }
+
+/* ── FINDINGS SLIDE FIX ──────────────────────────── */
+/* ensure three-col cards don't overflow into nav */
+.slide-dark .three-col {
+  margin-bottom: 0;
+}
+/* ── ALL SLIDES: bottom padding to clear nav ─────── */
+.slide {
+  padding-bottom: calc(clamp(32px,5vw,68px) + 64px);
+}
